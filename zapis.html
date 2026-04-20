@@ -3,11 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Zápis</title>
+<title>Zápis do kurzu</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>Zápis do kurzu</h1></header>
+
+<header>
+<h1>Zápis do kurzu</h1>
+</header>
+
 <nav>
 <div class="nav-wrapper">
 <a href="index.html">Úvod</a>
@@ -16,21 +20,127 @@
 <a href="zapis.html">Zápis</a>
 </div>
 </nav>
+
 <section class="form-section">
 <div class="container">
-<form action="mailto:info@ukrajky.cz" method="post" enctype="text/plain">
-<input type="text" placeholder="Jméno" required>
-<input type="email" placeholder="Email" required>
-<input type="email" placeholder="Potvrď Email" required>
-<input type="tel" placeholder="Telefon">
-<select><option>Základy paličkování</option></select>
-<input type="range">
-<select><option>Jarní termín</option></select>
-<input type="text" placeholder="Rodné číslo">
-<input type="file">
-<button type="submit">Odeslat</button>
+
+<form 
+action="https://formsubmit.co/dhusnik@spskt.cz" 
+method="POST"
+id="kurz-form"
+>
+
+<!-- vypne captcha -->
+<input type="hidden" name="_captcha" value="false">
+
+<!-- po odeslání přesměrování (můžeš změnit) -->
+<input type="hidden" name="_next" value="https://example.com/dekujeme.html">
+
+<h2>Přihláška do kurzu</h2>
+
+<input 
+type="text"
+name="Jméno a příjmení"
+placeholder="Jméno a příjmení"
+required
+>
+
+<input 
+type="email"
+id="email1"
+name="Email"
+placeholder="E-mail"
+required
+>
+
+<input 
+type="email"
+id="email2"
+placeholder="Potvrzení e-mailu"
+required
+>
+
+<input
+type="tel"
+name="Telefon"
+placeholder="Telefon"
+required
+>
+
+<label>Vyberte kurz:</label>
+
+<select name="Kurz">
+<option>Základy paličkování</option>
+<option>Tradiční vzory</option>
+<option>Jemná krajka</option>
+<option>Krajkové šperky</option>
+</select>
+
+<label>Zkušenost (počet týdnů):</label>
+
+<input
+type="range"
+min="0"
+max="52"
+value="0"
+id="slider"
+oninput="vystup.value=this.value"
+>
+
+<output id="vystup">0</output>
+
+<label>Preferovaný termín:</label>
+
+<select name="Termín">
+<option>Jarní termín</option>
+<option>Podzimní termín</option>
+</select>
+
+<input
+type="text"
+name="Rodné číslo"
+placeholder="Rodné číslo (123456/7890)"
+pattern="[0-9]{6}/[0-9]{4}"
+required
+>
+
+<label>Obrázek oblíbeného podvinku:</label>
+
+<input
+type="file"
+name="Podvinek"
+>
+
+<button type="submit">
+Odeslat přihlášku
+</button>
+
 </form>
+
 </div>
 </section>
+
+<script>
+
+document.getElementById("kurz-form").addEventListener("submit", function(e){
+
+let email1 =
+document.getElementById("email1").value;
+
+let email2 =
+document.getElementById("email2").value;
+
+if(email1 !== email2){
+
+alert("E-maily se neshodují.");
+
+e.preventDefault();
+
+}
+
+});
+
+</script>
+
 </body>
 </html>
